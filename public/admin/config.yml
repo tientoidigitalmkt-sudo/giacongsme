@@ -21,4 +21,5 @@ collections:
       - {label: "Lợi ích", name: "benefits", widget: "list", required: false, fields: [{label: "Lợi ích", name: "benefit", widget: "string"}]}
       - {label: "Vật liệu phù hợp", name: "materials", widget: "list", required: false, fields: [{label: "Vật liệu", name: "material", widget: "string"}]}
       - {label: "Thông số kỹ thuật", name: "specs", widget: "list", required: false, fields: [{label: "Tên thông số", name: "label", widget: "string"}, {label: "Giá trị", name: "value", widget: "string"}]}
+      - {label: "Ảnh thật tại xưởng", name: "images", widget: "list", required: false, fields: [{label: "Đường dẫn ảnh", name: "src", widget: "string"}, {label: "Mô tả ảnh (alt)", name: "alt", widget: "string"}, {label: "Chú thích dưới ảnh", name: "caption", widget: "string"}]}
       - {label: "Câu hỏi thường gặp", name: "faqs", widget: "list", required: false, fields: [{label: "Câu hỏi", name: "q", widget: "string"}, {label: "Trả lời", name: "a", widget: "text"}]}

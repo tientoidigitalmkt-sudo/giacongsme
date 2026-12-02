@@ -7,7 +7,9 @@ compatibility_date = "2025-01-01"
 
 [assets]
 directory = "./dist"
-binding = "ASSETS"
+# LƯU Ý: Worker chỉ có assets (không có main) thì KHÔNG được khai binding.
+# Lỗi deploy 16:39: "Cannot use assets with a binding in an assets-only Worker."
+# Khi bật lại Worker (main = src/worker.ts) thì thêm lại: binding = "ASSETS"
 not_found_handling = "single-page-application"
 
 # Form báo giá: bucket R2 chứa file bản vẽ + Email Service gửi thông báo.

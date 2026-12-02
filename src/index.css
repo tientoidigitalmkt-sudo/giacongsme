@@ -83,7 +83,7 @@ p { margin: 0; }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo:hover { text-decoration: none; }
 .logo__img { display: block; height: 44px; width: auto; }
-.logo--light { background: #fff; border-radius: 8px; padding: 8px 12px; }
+.logo--light { background: #fff; border-radius: 8px; padding: 8px 12px; justify-content: center; }
 .logo--light .logo__img { height: 36px; }
 .logo__mark { background: var(--orange); color: #fff; font-weight: 800; padding: 7px 10px; border-radius: 8px; letter-spacing: 0.02em; }
 .logo__text { font-weight: 800; font-size: 20px; display: flex; flex-direction: column; line-height: 1; color: var(--ink); }

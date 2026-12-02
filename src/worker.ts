@@ -1,4 +1,5 @@
 // Worker entrypoint cho giacongsme (Cloudflare Workers + Static Assets).
+// Build trigger 2026-12-02 — ép Cloudflare build lại sau khi chuyển API sang Worker.
 // API form báo giá chạy qua fetch handler này — KHÔNG dùng thư mục functions/
 // (Pages Functions), vì luồng Workers mới không tự nhận functions/.
 // Route:

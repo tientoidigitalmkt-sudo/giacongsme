@@ -32,7 +32,7 @@ type Service = {
   materials: unknown[];
   specs: Spec[];
   faqs: Faq[];
-  images?: { src: string; alt: string; caption: string }[];
+  images?: { src: string; alt: string; caption: string; wide?: boolean }[];
 };
 
 const HOTLINE = "0372068721";
@@ -902,11 +902,11 @@ function ServicePage({ service }: { service: Service }) {
           <div className="wrap">
             <div className="section-head">
               <span className="eyebrow">Ảnh thật tại xưởng</span>
-              <h2>Máy {service.title.toLowerCase()} tại xưởng SME TECH</h2>
+              <h2>Máy {service.title} tại xưởng SME TECH</h2>
             </div>
             <div className="photo-grid">
               {service.images.map((img, i) => (
-                <figure key={i} className="photo">
+                <figure key={i} className={img.wide ? "photo photo--wide" : "photo"}>
                   <img src={img.src} alt={img.alt} loading="lazy" />
                   <figcaption>{img.caption}</figcaption>
                 </figure>

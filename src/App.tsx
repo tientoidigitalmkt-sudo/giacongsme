@@ -32,6 +32,7 @@ type Service = {
   materials: unknown[];
   specs: Spec[];
   faqs: Faq[];
+  images?: { src: string; alt: string; caption: string }[];
 };
 
 const HOTLINE = "0372068721";
@@ -895,6 +896,25 @@ function ServicePage({ service }: { service: Service }) {
           </p>
         </div>
       </section>
+
+      {service.images && service.images.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <span className="eyebrow">Ảnh thật tại xưởng</span>
+              <h2>Máy {service.title.toLowerCase()} tại xưởng SME TECH</h2>
+            </div>
+            <div className="photo-grid">
+              {service.images.map((img, i) => (
+                <figure key={i} className="photo">
+                  <img src={img.src} alt={img.alt} loading="lazy" />
+                  <figcaption>{img.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section section--soft">
         <div className="wrap">

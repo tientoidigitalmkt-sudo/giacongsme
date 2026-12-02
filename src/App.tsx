@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
   Clock,
   Cog,
-  FileUp,
   Mail,
   MapPin,
   Menu,
@@ -40,8 +38,6 @@ const HOTLINE = "0372068721";
 const EMAIL = "sale.cokhitieuchuan@gmail.com";
 const ADDRESS = "KCN Đại Đồng, xã Đại Đồng, tỉnh Bắc Ninh";
 const ZALO_URL = "https://zalo.me/0372068721";
-const MAX_FILE_MB = 20;
-const ALLOWED_EXT = new Set(["step", "stp", "stl", "dxf", "pdf"]);
 
 /** CMS có thể lưu danh sách dạng chuỗi hoặc dạng object — chuẩn hoá về chuỗi. */
 function toStr(v: unknown): string {
@@ -134,16 +130,6 @@ function Link({ to, children, className }: { to: string; children: React.ReactNo
   );
 }
 
-function humanSize(b: number): string {
-  if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(b / 1024))} KB`;
-}
-
-function extOf(name: string): string {
-  const i = name.lastIndexOf(".");
-  return i >= 0 ? name.slice(i + 1).toLowerCase() : "";
-}
-
 function Accordion({ items }: { items: Faq[] }) {
   const [open, setOpen] = useState(-1);
   return (
@@ -192,229 +178,32 @@ function AccordionList({ items }: { items: { name: string; desc: string }[] }) {
   );
 }
 
-/** Form báo giá dùng chung cho hero trang chủ và trang /bao-gia/ — POST thật tới /api/bao-gia. */
-function QuoteForm() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [dragOver, setDragOver] = useState(false);
-  const [fileMsg, setFileMsg] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [ref, setRef] = useState("");
-  const [emailOk, setEmailOk] = useState(true);
-  const [errMsg, setErrMsg] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  function addFiles(incoming: FileList | File[]) {
-    let rejected = 0;
-    let duplicate = 0;
-    const next = [...files];
-    Array.from(incoming).forEach((f) => {
-      if (!f || !f.name) return;
-      if (extOf(f.name) && !ALLOWED_EXT.has(extOf(f.name))) {
-        rejected++;
-        return;
-      }
-      if (next.some((x) => x.name === f.name && x.size === f.size)) {
-        duplicate++;
-        return;
-      }
-      next.push(f);
-    });
-    setFiles(next);
-    const notes: string[] = [];
-    if (rejected) notes.push(`${rejected} file không đúng định dạng hỗ trợ (STEP / STL / DXF / PDF).`);
-    if (duplicate) notes.push(`${duplicate} file đã có trong danh sách.`);
-    const tooBig = next.filter((f) => f.size > MAX_FILE_MB * 1024 * 1024).length;
-    if (tooBig) notes.push(`${tooBig} file vượt 20 MB, vui lòng gửi qua email hoặc Zalo.`);
-    setFileMsg(notes.join(" "));
-  }
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setErrMsg("");
-    if (files.length === 0) {
-      setErrMsg("Vui lòng chọn ít nhất một file bản vẽ (STEP / STL / DXF / PDF).");
-      setStatus("error");
-      return;
-    }
-    const tooBig = files.filter((f) => f.size > MAX_FILE_MB * 1024 * 1024);
-    if (tooBig.length > 0) {
-      setErrMsg(`Có ${tooBig.length} file vượt quá 20 MB. Vui lòng xoá hoặc gửi riêng qua email/Zalo.`);
-      setStatus("error");
-      return;
-    }
-    setStatus("sending");
-    try {
-      const fd = new FormData(e.currentTarget);
-      fd.delete("files");
-      files.forEach((f) => fd.append("files", f));
-      const res = await fetch("/api/bao-gia", { method: "POST", body: fd });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; emailSent?: boolean; error?: string };
-      if (res.ok && data.ok) {
-        setRef(data.id ?? "");
-        setEmailOk(data.emailSent !== false);
-        setStatus("sent");
-      } else {
-        setErrMsg(data.error ?? "Không gửi được. Vui lòng thử lại hoặc liên hệ trực tiếp.");
-        setStatus("error");
-      }
-    } catch {
-      setErrMsg("Không kết nối được máy chủ. Vui lòng gửi bản vẽ qua email hoặc Zalo.");
-      setStatus("error");
-    }
-  }
-
-  if (status === "sent") {
-    return (
-      <div className="quote-sent">
-        <h3>
-          <CheckCircle2 size={18} /> Đã nhận yêu cầu báo giá{ref ? ` — mã ${ref}` : ""}
-        </h3>
-        <p>Chúng tôi sẽ báo giá trong ngày làm việc. Vui lòng giữ mã yêu cầu để đối chiếu.</p>
-        {!emailOk && (
-          <p className="note">
-            Lưu ý: email thông báo cho đội kinh doanh gặp sự cố — yêu cầu của anh đã được lưu, đội kinh
-            doanh sẽ kiểm tra lại. Cần gấp thì gọi hotline <a href={`tel:${HOTLINE}`}>{HOTLINE}</a>.
-          </p>
-        )}
-      </div>
-    );
-  }
-
+/**
+ * TẠM THỜI (2/12): form tải file tắt vì chưa có bucket R2 — thẻ chưa kích hoạt được
+ * nên Cloudflare không cho triển khai Worker. Khách gửi bản vẽ qua Zalo/email.
+ * Khi R2 sẵn sàng, khôi phục QuoteForm từ git (commit ed4d8c9) + bật lại main +
+ * bindings trong wrangler.toml.
+ */
+function QuoteContact() {
   return (
-    <form className="quote-form" onSubmit={onSubmit} noValidate>
-      <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" style={{ display: "none" }} />
-      <label
-        className={`drop${dragOver ? " is-over" : ""}`}
-        onDragEnter={(e) => {
-          e.preventDefault();
-          setDragOver(true);
-        }}
-        onDragOver={(e) => e.preventDefault()}
-        onDragLeave={(e) => {
-          e.preventDefault();
-          setDragOver(false);
-        }}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDragOver(false);
-          if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
-        }}
-      >
-        <input
-          ref={inputRef}
-          type="file"
-          name="files"
-          multiple
-          accept=".step,.stp,.stl,.dxf,.pdf"
-          onChange={(e) => {
-            if (e.target.files) addFiles(e.target.files);
-            e.target.value = "";
-          }}
-        />
-        <span className="drop__icon" aria-hidden="true">
-          <FileUp size={17} />
-        </span>
-        <span className="drop__title">Kéo thả hoặc chọn bản vẽ</span>
-        <span className="drop__hint">STEP, STL, DXF, PDF · tối đa 20 MB/file</span>
-      </label>
-      {files.length > 0 && (
-        <ul className="filelist">
-          {files.map((f, idx) => (
-            <li key={`${f.name}-${f.size}`}>
-              <span className="fname">{f.name}</span>
-              <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span className="fmeta">
-                  {humanSize(f.size)}
-                  {f.size > MAX_FILE_MB * 1024 * 1024 ? " · quá 20 MB" : ""}
-                </span>
-                <button
-                  type="button"
-                  className="fdel"
-                  aria-label={`Xoá ${f.name}`}
-                  onClick={() => {
-                    setFiles(files.filter((_, i) => i !== idx));
-                    setFileMsg("");
-                  }}
-                >
-                  ×
-                </button>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {fileMsg && <p className="form-msg form-msg--warn">{fileMsg}</p>}
-
-      <div className="field-row">
-        <label className="field">
-          <span>Họ tên *</span>
-          <input required name="ho_ten" placeholder="Nguyễn Văn A" />
-        </label>
-        <label className="field">
-          <span>Công ty</span>
-          <input name="cong_ty" placeholder="Tên công ty" />
-        </label>
-      </div>
-      <div className="field-row">
-        <label className="field">
-          <span>Email *</span>
-          <input required name="email" type="email" placeholder="ban@congty.vn" />
-        </label>
-        <label className="field">
-          <span>Điện thoại / Zalo *</span>
-          <input required name="dien_thoai" placeholder="09xx xxx xxx" />
-        </label>
-      </div>
-      <div className="field-row">
-        <label className="field">
-          <span>Vật liệu</span>
-          <select name="vat_lieu" defaultValue="Nhôm">
-            <option>Nhôm</option>
-            <option>Đồng thau</option>
-            <option>Đồng đỏ</option>
-            <option>Thép</option>
-            <option>Inox SUS</option>
-            <option>Nhựa kỹ thuật</option>
-            <option>Khác</option>
-          </select>
-        </label>
-        <label className="field">
-          <span>Số lượng *</span>
-          <input required name="so_luong" type="number" min={1} placeholder="100" />
-        </label>
-      </div>
-      <div className="field-row">
-        <label className="field">
-          <span>Dung sai yêu cầu</span>
-          <input name="dung_sai" placeholder="Ghi dung sai theo bản vẽ, để trống nếu chưa rõ" />
-        </label>
-        <label className="field">
-          <span>Xử lý bề mặt</span>
-          <select name="xu_ly_be_mat" defaultValue="Không">
-            <option>Không</option>
-            <option>Anodize</option>
-            <option>Mạ kẽm</option>
-            <option>Sơn tĩnh điện</option>
-            <option>Đánh bóng</option>
-            <option>Khác</option>
-          </select>
-        </label>
-      </div>
-      <label className="field">
-        <span>Ngày cần hàng</span>
-        <input name="ngay_can_hang" type="date" />
-      </label>
-      <label className="field">
-        <span>Ghi chú kỹ thuật (không bắt buộc)</span>
-        <textarea name="ghi_chu" rows={2} placeholder="Yêu cầu thêm về chi tiết, đóng gói, giao hàng..." />
-      </label>
-
-      {status === "error" && errMsg && <p className="form-msg form-msg--err">{errMsg}</p>}
-      <button className="btn btn--primary btn--full" type="submit" disabled={status === "sending"}>
-        <FileUp size={18} /> {status === "sending" ? "Đang gửi..." : "Nhận báo giá trong ngày"}
-      </button>
-      <p className="quote-card__fine">File bản vẽ được bảo mật, SME TECH chỉ dùng để báo giá.</p>
-    </form>
+    <div className="quote-contact">
+      <p className="quote-contact__text">
+        Gửi bản vẽ qua Zalo hoặc email — SME TECH phản hồi báo giá trong ngày làm việc.
+      </p>
+      <a className="btn btn--primary btn--full" href={ZALO_URL} target="_blank" rel="noopener">
+        <MessageCircle size={18} /> Chat Zalo — gửi bản vẽ
+      </a>
+      <a className="btn btn--ghost btn--full" href={`mailto:${EMAIL}`}>
+        <Mail size={18} /> {EMAIL}
+      </a>
+      <a className="btn btn--ghost btn--full" href={`tel:${HOTLINE}`}>
+        <Phone size={18} /> Gọi {HOTLINE}
+      </a>
+      <p className="quote-card__fine">
+        File bản vẽ: STEP / STL / DXF / PDF · tối đa 20 MB/file. File được bảo mật, SME TECH chỉ dùng
+        để báo giá.
+      </p>
+    </div>
   );
 }
 
@@ -735,9 +524,9 @@ function HomePage() {
           <div className="quote-card" id="bao-gia">
             <div className="quote-card__head">
               <h2>Nhận báo giá trong ngày</h2>
-              <p>Tải bản vẽ lên, chọn vật liệu và số lượng — SME TECH phản hồi trong ngày làm việc.</p>
+              <p>Gửi bản vẽ qua Zalo hoặc email — SME TECH phản hồi trong ngày làm việc.</p>
             </div>
-            <QuoteForm />
+            <QuoteContact />
           </div>
         </div>
       </section>
@@ -1381,9 +1170,9 @@ function QuotePage() {
           <div className="quote-card">
             <div className="quote-card__head">
               <h2>Nhận báo giá trong ngày</h2>
-              <p>Tải bản vẽ lên, chọn vật liệu và số lượng — SME TECH phản hồi trong ngày làm việc.</p>
+              <p>Gửi bản vẽ qua Zalo hoặc email — SME TECH phản hồi trong ngày làm việc.</p>
             </div>
-            <QuoteForm />
+            <QuoteContact />
           </div>
           <p className="note" style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 6 }}>
             <Clock size={14} /> Cam kết: báo giá trong ngày làm việc.
@@ -1406,7 +1195,7 @@ function ContactPage() {
           <p className="page-sub">
             Cần báo giá nhanh? Gửi bản vẽ qua{" "}
             <Link to="/bao-gia/" className="link-more">
-              form báo giá
+              trang báo giá
             </Link>{" "}
             — nhận báo giá trong ngày.
           </p>

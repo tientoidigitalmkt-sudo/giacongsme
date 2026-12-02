@@ -129,6 +129,8 @@ p { margin: 0; }
 .quote-card__head h2 { font-size: 24px; }
 .quote-card__head p { color: var(--body); font-size: 14px; margin-top: 8px; }
 .quote-form { margin-top: 20px; display: grid; gap: 14px; }
+.quote-contact { margin-top: 20px; display: grid; gap: 10px; }
+.quote-contact__text { font-size: 15px; color: var(--ink); }
 .drop { border: 2px dashed var(--orange-line); background: var(--orange-soft); border-radius: var(--radius); padding: 20px; text-align: center; cursor: pointer; display: grid; gap: 4px; transition: 0.18s; }
 .drop:hover, .drop.is-over { border-color: var(--orange); background: #ffe9dc; }
 .drop input { display: none; }

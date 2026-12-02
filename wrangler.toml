@@ -1,6 +1,9 @@
 name = "giacongsme"
 compatibility_date = "2025-01-01"
-main = "src/worker.ts"
+# TẠM THỜI (2/12): bỏ Worker + R2 vì thẻ chưa kích hoạt được R2 nên deploy lỗi.
+# Khi R2 sẵn sàng, bỏ dấu # ở main + 2 khối binding dưới để bật lại form tải file.
+# Code Worker còn nguyên trong src/worker.ts; form cũ khôi phục từ git (commit ed4d8c9).
+# main = "src/worker.ts"
 
 [assets]
 directory = "./dist"
@@ -12,9 +15,9 @@ not_found_handling = "single-page-application"
 # - Tạo bucket R2 "giacongsme-rfq" và bind vào Pages project (RFQ_BUCKET)
 # - Onboard domain giacongsme.com vào Email Service (sender bao-gia@giacongsme.com)
 # - Xác minh sale.cokhitieuchuan@gmail.com làm Destination Address
-[[r2_buckets]]
-binding = "RFQ_BUCKET"
-bucket_name = "giacongsme-rfq"
+# [[r2_buckets]]
+# binding = "RFQ_BUCKET"
+# bucket_name = "giacongsme-rfq"
 
-[[send_email]]
-name = "EMAIL"
+# [[send_email]]
+# name = "EMAIL"

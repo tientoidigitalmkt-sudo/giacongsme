@@ -234,10 +234,7 @@ function Header() {
       <nav className={`nav${stuck ? " is-stuck" : ""}`}>
         <div className="wrap nav__inner">
           <Link to="/" className="logo" aria-label="SME TECH - trang chủ">
-            <span className="logo__mark">SME</span>
-            <span className="logo__text">
-              TECH<em>Gia công CNC</em>
-            </span>
+            <img src="/images/logo-sme-tech.png" alt="SME TECH — Gia công CNC" className="logo__img" />
           </Link>
           <ul
             className={`nav__menu${menuOpen ? " is-open" : ""}`}

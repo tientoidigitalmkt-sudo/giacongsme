@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: tientoidigitalmkt-sudo/giacongsme
+  branch: main
+media_folder: "public/images"
+public_folder: "/images"
+collections:
+  - name: "services"
+    label: "Dịch vụ gia công"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Tiêu đề dịch vụ", name: "title", widget: "string"}
+      - {label: "Đường dẫn (slug)", name: "slug", widget: "string"}
+      - {label: "Mô tả 1 dòng", name: "short", widget: "string"}
+      - {label: "Giới thiệu", name: "intro", widget: "text"}
+      - {label: "Lợi ích", name: "benefits", widget: "list", required: false, fields: [{label: "Lợi ích", name: "benefit", widget: "string"}]}
+      - {label: "Vật liệu phù hợp", name: "materials", widget: "list", required: false, fields: [{label: "Vật liệu", name: "material", widget: "string"}]}
+      - {label: "Thông số kỹ thuật", name: "specs", widget: "list", required: false, fields: [{label: "Tên thông số", name: "label", widget: "string"}, {label: "Giá trị", name: "value", widget: "string"}]}
+      - {label: "Câu hỏi thường gặp", name: "faqs", widget: "list", required: false, fields: [{label: "Câu hỏi", name: "q", widget: "string"}, {label: "Trả lời", name: "a", widget: "text"}]}

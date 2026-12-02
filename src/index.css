@@ -372,10 +372,16 @@ a.contact-box__value:hover { color: var(--orange); }
 .spec__v { font-weight: 700; font-size: 15px; }
 
 /* Ảnh thật tại xưởng (trang dịch vụ) */
-.photo-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.photo-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .photo { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.photo img { display: block; width: 100%; height: 240px; object-fit: cover; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo--wide { grid-column: span 2; }
+.photo--wide img { aspect-ratio: 16 / 9; }
 .photo figcaption { padding: 10px 14px; font-size: 14px; color: var(--ink); }
+@media (max-width: 768px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo--wide { grid-column: span 1; }
+}
 
 /* Responsive */
 @media (max-width: 1180px) {

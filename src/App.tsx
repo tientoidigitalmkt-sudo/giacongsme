@@ -413,10 +413,7 @@ function Footer() {
         <div className="wrap footer-grid">
           <div className="footer__col footer__col--brand">
             <Link to="/" className="logo logo--light" aria-label="SME TECH - trang chủ">
-              <span className="logo__mark">SME</span>
-              <span className="logo__text">
-                TECH<em>Gia công CNC</em>
-              </span>
+              <img src="/images/logo-sme-tech.png" alt="SME TECH — Gia công CNC" className="logo__img" />
             </Link>
             <p>
               SME TECH — gia công CNC theo yêu cầu: phay, tiện, cắt dây Wire EDM, xử lý bề mặt, lắp ráp và

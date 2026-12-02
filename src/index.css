@@ -371,6 +371,12 @@ a.contact-box__value:hover { color: var(--orange); }
 .spec__k { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
 .spec__v { font-weight: 700; font-size: 15px; }
 
+/* Ảnh thật tại xưởng (trang dịch vụ) */
+.photo-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.photo { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.photo img { display: block; width: 100%; height: 240px; object-fit: cover; }
+.photo figcaption { padding: 10px 14px; font-size: 14px; color: var(--ink); }
+
 /* Responsive */
 @media (max-width: 1180px) {
   .steps { grid-template-columns: repeat(3, 1fr); }

@@ -504,7 +504,31 @@ function MaterialsPage() {
 }
 
 function QuotePage() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [ref, setRef] = useState("");
+  const [emailOk, setEmailOk] = useState(true);
+  const [errMsg, setErrMsg] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("sending");
+    setErrMsg("");
+    try {
+      const res = await fetch("/api/bao-gia", { method: "POST", body: new FormData(e.currentTarget) });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; id?: string; emailSent?: boolean; error?: string };
+      if (res.ok && data.ok) {
+        setRef(data.id ?? "");
+        setEmailOk(data.emailSent !== false);
+        setStatus("sent");
+      } else {
+        setErrMsg(data.error ?? "Không gửi được. Vui lòng thử lại hoặc liên hệ trực tiếp.");
+        setStatus("error");
+      }
+    } catch {
+      setErrMsg("Không kết nối được máy chủ. Vui lòng gửi bản vẽ qua email hoặc Zalo.");
+      setStatus("error");
+    }
+  }
   return (
     <>
       <section className="page-hero">
@@ -516,34 +540,47 @@ function QuotePage() {
       </section>
       <section className="section">
         <div className="wrap narrow">
-          {sent ? (
+          {status === "sent" ? (
             <div className="card">
-              <h3><CheckCircle2 size={18} /> Đã ghi nhận yêu cầu</h3>
+              <h3><CheckCircle2 size={18} /> Đã nhận yêu cầu báo giá{ref ? ` — mã ${ref}` : ""}</h3>
               <p>
-                Form báo giá online đang được hoàn thiện. Vui lòng gửi bản vẽ trực tiếp qua email{" "}
-                <a href={`mailto:${EMAIL}`}>{EMAIL}</a> hoặc Zalo/hotline{" "}
-                <a href={`tel:${HOTLINE}`}>{HOTLINE}</a> — chúng tôi sẽ báo giá trong ngày làm việc.
+                Chúng tôi sẽ báo giá trong ngày làm việc. Vui lòng giữ mã yêu cầu để đối chiếu.
               </p>
+              {!emailOk && (
+                <p className="note">
+                  Lưu ý: email thông báo cho đội kinh doanh gặp sự cố — yêu cầu của anh đã được lưu,
+                  đội kinh doanh sẽ kiểm tra lại. Cần gấp thì gọi hotline{" "}
+                  <a href={`tel:${HOTLINE}`}>{HOTLINE}</a>.
+                </p>
+              )}
+            </div>
+          ) : status === "error" ? (
+            <div className="card">
+              <h3>Chưa gửi được yêu cầu</h3>
+              <p>{errMsg}</p>
+              <p>
+                Anh có thể gửi bản vẽ trực tiếp qua email{" "}
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a> hoặc Zalo/hotline{" "}
+                <a href={`tel:${HOTLINE}`}>{HOTLINE}</a>.
+              </p>
+              <button className="btn btn-primary" type="button" onClick={() => setStatus("idle")}>
+                Thử lại
+              </button>
             </div>
           ) : (
-            <form
-              className="quote-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-            >
-              <label>Họ tên *<input required placeholder="Nguyễn Văn A" /></label>
-              <label>Công ty<input placeholder="Tên công ty" /></label>
-              <label>Email *<input required type="email" placeholder="ban@congty.vn" /></label>
-              <label>Điện thoại / Zalo *<input required placeholder="09xx xxx xxx" /></label>
+            <form className="quote-form" onSubmit={onSubmit}>
+              <input type="text" name="website" autoComplete="off" tabIndex={-1} aria-hidden="true" style={{ display: "none" }} />
+              <label>Họ tên *<input required name="ho_ten" placeholder="Nguyễn Văn A" /></label>
+              <label>Công ty<input name="cong_ty" placeholder="Tên công ty" /></label>
+              <label>Email *<input required name="email" type="email" placeholder="ban@congty.vn" /></label>
+              <label>Điện thoại / Zalo *<input required name="dien_thoai" placeholder="09xx xxx xxx" /></label>
               <label>
                 File bản vẽ * (STEP / STL / DXF / PDF — tối đa 20 MB/file, nhiều file)
-                <input type="file" multiple accept=".step,.stp,.stl,.dxf,.pdf" />
+                <input type="file" name="files" multiple accept=".step,.stp,.stl,.dxf,.pdf" />
               </label>
               <label>
                 Vật liệu
-                <select>
+                <select name="vat_lieu">
                   <option>Nhôm</option>
                   <option>Đồng thau</option>
                   <option>Đồng đỏ</option>
@@ -553,11 +590,11 @@ function QuotePage() {
                   <option>Khác</option>
                 </select>
               </label>
-              <label>Số lượng *<input required type="number" min={1} placeholder="100" /></label>
-              <label>Dung sai yêu cầu<input placeholder="vd ±0.05 mm — để trống nếu theo bản vẽ" /></label>
+              <label>Số lượng *<input required name="so_luong" type="number" min={1} placeholder="100" /></label>
+              <label>Dung sai yêu cầu<input name="dung_sai" placeholder="vd ±0.05 mm — để trống nếu theo bản vẽ" /></label>
               <label>
                 Xử lý bề mặt
-                <select>
+                <select name="xu_ly_be_mat">
                   <option>Không</option>
                   <option>Anodize</option>
                   <option>Mạ kẽm</option>
@@ -566,10 +603,10 @@ function QuotePage() {
                   <option>Khác</option>
                 </select>
               </label>
-              <label>Ngày cần hàng<input type="date" /></label>
-              <label>Ghi chú<textarea rows={4} placeholder="Yêu cầu thêm về chi tiết, đóng gói, giao hàng..." /></label>
-              <button className="btn btn-primary btn-lg" type="submit">
-                <FileUp size={18} /> Gửi bản vẽ
+              <label>Ngày cần hàng<input name="ngay_can_hang" type="date" /></label>
+              <label>Ghi chú<textarea name="ghi_chu" rows={4} placeholder="Yêu cầu thêm về chi tiết, đóng gói, giao hàng..." /></label>
+              <button className="btn btn-primary btn-lg" type="submit" disabled={status === "sending"}>
+                <FileUp size={18} /> {status === "sending" ? "Đang gửi..." : "Gửi bản vẽ"}
               </button>
               <p className="note"><Clock size={14} /> Cam kết: báo giá trong ngày làm việc.</p>
             </form>

@@ -108,7 +108,7 @@ const PROCESS = [
 const MACHINES = [
   { name: "Trung tâm gia công đứng / Máy phay CNC đứng", brand: "JINZOO JZ-855, HOOGI G-V650, HISION", spec: "Hành trình 800 × 550 × 550 mm, đầu côn BT40", count: 10 },
   { name: "Máy tiện CNC băng nghiêng", brand: "PMW P-C400K", spec: "Tiện trục, mặt đầu, ren trong — ngoài chính xác cao", count: 6 },
-  { name: "Máy cắt dây (Wire EDM)", brand: "EDM Wire-Cut", spec: "Cắt biên dạng phức tạp, khuôn mẫu, độ nhẵn và chính xác cao", count: 2 },
+  { name: "Máy cắt dây (Wire EDM)", brand: "DaTie", spec: "Hành trình 320 × 400 mm, cắt biên dạng phức tạp, khuôn mẫu", count: 2 },
 ];
 
 const MATERIALS = [

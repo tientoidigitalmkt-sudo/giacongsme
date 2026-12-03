@@ -1210,11 +1210,24 @@ function CataloguePage() {
         <div className="wrap">
           <p>
             Catalogue giới thiệu dịch vụ gia công CNC, danh mục máy móc, vật liệu và quy trình làm việc của
-            SME TECH — đang được cập nhật và sẽ có bản mới tại đây.
+            SME TECH — 10 trang, song ngữ Việt – Nhật.
           </p>
           <p>
-            Cần báo giá ngay? Gửi bản vẽ qua Zalo, email hoặc gọi hotline — nhận báo giá trong ngày làm việc.
+            <a className="btn btn--primary" href="/catalogue-sme-tech.pdf" download="Catalogue-SME-TECH-2026.pdf">
+              Tải Catalogue (PDF, 2,9 MB)
+            </a>{" "}
+            <a
+              className="btn btn--ghost"
+              href="/catalogue-sme-tech.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Xem trực tuyến
+            </a>
           </p>
+          <div className="catalogue-viewer">
+            <iframe src="/catalogue-sme-tech.pdf" title="Catalogue SME TECH 2026" />
+          </div>
         </div>
       </section>
       <CtaBand />

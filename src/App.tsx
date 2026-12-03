@@ -517,6 +517,41 @@ function Footer() {
 
 const SERVICE_ICONS = [Cog, RefreshCw, Scissors, Sparkles, PackageCheck];
 
+const WORKSHOP_PHOTOS = [
+  { src: "/images/may-tien-pmw-p-c400k-2.jpg", label: "Máy tiện CNC", alt: "Dãy máy tiện CNC PMW P-C400K tại xưởng SME TECH", pos: "center 45%" },
+  { src: "/images/may-phay-hision-jinzoo.jpg", label: "Máy phay CNC", alt: "Dãy máy phay HISION và JINZOO tại xưởng SME TECH", pos: "center 40%" },
+  { src: "/images/may-phay-hoogi-g-v650-3.jpg", label: "HOOGI G-V650", alt: "Máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center 30%" },
+  { src: "/images/chi-tiet-tien-cnc-thanh-pham.jpg", label: "Thành phẩm", alt: "Chi tiết thành phẩm đo kiểm tại xưởng SME TECH", pos: "center 45%" },
+  { src: "/images/do-ga-lap-rap-tien-cnc.jpg", label: "Đồ gá lắp ráp", alt: "Đồ gá lắp ráp và chi tiết tiện CNC tại xưởng SME TECH", pos: "center 45%" },
+  { src: "/images/may-phay-hoogi-g-v650.jpg", label: "Vận hành máy", alt: "Kỹ thuật viên vận hành máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center 30%" },
+];
+
+function WorkshopGallery() {
+  const [active, setActive] = useState(0);
+  const photo = WORKSHOP_PHOTOS[active];
+  return (
+    <section className="workshop-gallery" aria-label="Ảnh thật tại xưởng SME TECH">
+      <div className="workshop-gallery__photo">
+        <img key={photo.src} src={photo.src} alt={photo.alt} style={{ objectPosition: photo.pos }} />
+      </div>
+      <div className="workshop-gallery__tabs" role="tablist" aria-label="Chọn ảnh xưởng">
+        {WORKSHOP_PHOTOS.map((p, i) => (
+          <button
+            key={p.src}
+            type="button"
+            role="tab"
+            aria-selected={active === i}
+            className={active === i ? "wg-tab is-active" : "wg-tab"}
+            onClick={() => setActive(i)}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <>
@@ -661,12 +696,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="workshop-banner" aria-label="Xưởng gia công CNC SME TECH">
-        <img
-          src="/images/may-phay-hoogi-g-v650-4.jpg"
-          alt="Xưởng gia công CNC SME TECH — dãy máy phay HOOGI G-V650 và HISION tại KCN Đại Đồng, Bắc Ninh"
-        />
-      </section>
+      <WorkshopGallery />
 
       <section className="section section--soft" id="nang-luc">
         <div className="wrap">

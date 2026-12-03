@@ -307,7 +307,7 @@ function Header() {
               <Link to="/chat-luong/">Chất lượng</Link>
             </li>
             <li>
-              <Link to="/gioi-thieu/">Về công ty</Link>
+              <Link to="/catalogue/">Catalogue</Link>
             </li>
             <li>
               <Link to="/blog/">Blog</Link>
@@ -460,6 +460,9 @@ function Footer() {
                   <Link to={`/${s.slug}/`}>{s.title}</Link>
                 </li>
               ))}
+              <li>
+                <Link to="/gioi-thieu/">Về công ty</Link>
+              </li>
             </ul>
           </div>
           <div className="footer__col">
@@ -1192,6 +1195,33 @@ function AboutPage() {
   );
 }
 
+function CataloguePage() {
+  return (
+    <>
+      <section className="page-hero">
+        <div className="wrap">
+          <p className="breadcrumb">
+            <Link to="/">Trang chủ</Link> / Catalogue
+          </p>
+          <h1>Catalogue SME TECH</h1>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <p>
+            Catalogue giới thiệu dịch vụ gia công CNC, danh mục máy móc, vật liệu và quy trình làm việc của
+            SME TECH — đang được cập nhật và sẽ có bản mới tại đây.
+          </p>
+          <p>
+            Cần báo giá ngay? Gửi bản vẽ qua Zalo, email hoặc gọi hotline — nhận báo giá trong ngày làm việc.
+          </p>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
+
 function MaterialsPage() {
   return (
     <>
@@ -1517,6 +1547,8 @@ export default function App() {
           <QualityPage />
         ) : path === "/gioi-thieu" ? (
           <AboutPage />
+        ) : path === "/catalogue" ? (
+          <CataloguePage />
         ) : path === "/vat-lieu" ? (
           <MaterialsPage />
         ) : path === "/bao-gia" ? (

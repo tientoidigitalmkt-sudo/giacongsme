@@ -523,7 +523,7 @@ const WORKSHOP_PHOTOS = [
   { src: "/images/may-phay-hoogi-g-v650-3.jpg", label: "HOOGI G-V650", alt: "Máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center 30%" },
   { src: "/images/chi-tiet-tien-cnc-thanh-pham.jpg", label: "Thành phẩm", alt: "Chi tiết thành phẩm đo kiểm tại xưởng SME TECH", pos: "center 45%" },
   { src: "/images/do-ga-lap-rap-tien-cnc.jpg", label: "Đồ gá lắp ráp", alt: "Đồ gá lắp ráp và chi tiết tiện CNC tại xưởng SME TECH", pos: "center 45%" },
-  { src: "/images/may-phay-hoogi-g-v650.jpg", label: "Vận hành máy", alt: "Kỹ thuật viên vận hành máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "left 30%" },
+  { src: "/images/may-phay-hoogi-g-v650-van-hanh.jpg", label: "Vận hành máy", alt: "Kỹ thuật viên vận hành máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center" },
 ];
 
 function WorkshopGallery() {

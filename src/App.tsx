@@ -661,6 +661,13 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="workshop-banner" aria-label="Xưởng gia công CNC SME TECH">
+        <img
+          src="/images/may-phay-hoogi-g-v650-4.jpg"
+          alt="Xưởng gia công CNC SME TECH — dãy máy phay HOOGI G-V650 và HISION tại KCN Đại Đồng, Bắc Ninh"
+        />
+      </section>
+
       <section className="section section--soft" id="nang-luc">
         <div className="wrap">
           <div className="section-head">

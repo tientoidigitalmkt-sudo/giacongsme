@@ -447,7 +447,7 @@ function Footer() {
               <img src="/images/logo-sme-tech.png" alt="SME TECH — Gia công CNC" className="logo__img" />
             </Link>
             <p>
-              SME TECH — gia công CNC theo yêu cầu: phay, tiện, cắt dây Wire EDM, xử lý bề mặt, lắp ráp và
+              SME TECH — gia công CNC theo yêu cầu: phay, tiện, cắt dây tốc độ cao, xử lý bề mặt, lắp ráp và
               giao hàng tận nơi.
             </p>
             <p className="footer__fine">File bản vẽ được bảo mật và chỉ dùng để báo giá.</p>

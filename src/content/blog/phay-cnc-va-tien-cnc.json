@@ -1,0 +1,158 @@
+{
+  "title": "Phay CNC và Tiện CNC khác nhau như thế nào? Cách chọn cho chi tiết của bạn",
+  "slug": "phay-cnc-va-tien-cnc",
+  "date": "03/12/2026",
+  "excerpt": "Phay CNC và tiện CNC khác nhau ở chuyển động cắt và hình dạng chi tiết: phay làm mặt phẳng, rãnh, hốc; tiện làm chi tiết tròn xoay. Cách chọn nhanh tại SME TECH Bắc Ninh.",
+  "seoTitle": "Phay CNC và Tiện CNC khác nhau thế nào? Cách chọn đúng",
+  "seoMeta": "Phay CNC và tiện CNC khác nhau ở chuyển động cắt: phay làm mặt phẳng, rãnh, hốc; tiện làm trục tròn, ren. So sánh máy và cách chọn tại SME TECH Bắc Ninh.",
+  "sapo": [
+    "Phay CNC và tiện CNC là hai cách gia công CNC phổ biến nhất, nhưng chúng làm việc ngược nhau: phay CNC quay dao cắt trong khi phôi đứng yên trên bàn máy, còn tiện CNC quay phôi trong khi dao đứng yên. Vì vậy phay CNC hợp với mặt phẳng, rãnh, hốc, khoan và taro, còn tiện CNC hợp với chi tiết tròn xoay như trục, bạc và ren.",
+    "Bài viết này so sánh phay CNC và tiện CNC theo đúng máy móc đang có tại xưởng SME TECH Bắc Ninh, và chỉ cách chọn nhanh theo hình dạng chi tiết của bạn — kể cả trường hợp một chi tiết cần cả hai công đoạn."
+  ],
+  "quickAnswer": "Phay CNC và tiện CNC khác nhau ở chỗ: phay quay dao, làm mặt phẳng, rãnh, hốc, khoan, taro; tiện quay phôi, làm chi tiết tròn xoay như trục và ren. Chi tiết tròn xoay thì tiện, chi tiết có mặt phẳng, rãnh hoặc hốc thì phay, chi tiết vừa tròn vừa có mặt phẳng thì làm cả hai trong cùng một xưởng.",
+  "sections": [
+    {
+      "h2": "Phay CNC và tiện CNC khác nhau ở điểm nào",
+      "paragraphs": [
+        "Điểm khác nhau gốc rễ của phay CNC và tiện CNC nằm ở cái gì quay. Ở phay CNC, dao cắt quay quanh trục của nó và di chuyển theo 3 trục để gọt phôi đang kẹp cố định trên bàn máy. Ở tiện CNC, chính phôi quay quanh trục của nó, còn dao cắt đứng yên và tiến vào để gọt. Một chuyển động quay đổi chỗ cho nhau, nhưng hình dạng chi tiết làm ra khác hẳn.",
+        "Bảng dưới đây so sánh phay CNC và tiện CNC theo đúng máy móc đang chạy tại xưởng SME TECH, để bạn thấy sự khác nhau bằng con số thật chứ không chỉ bằng định nghĩa."
+      ],
+      "table": {
+        "headers": ["Hạng mục", "Phay CNC", "Tiện CNC"],
+        "rows": [
+          ["Cái gì quay", "Dao cắt quay, phôi kẹp cố định", "Phôi quay, dao cắt đứng yên"],
+          ["Hình dạng làm được", "Mặt phẳng, rãnh, hốc, khoan, taro", "Trục, bạc, mặt bích tròn, ren trong/ngoài"],
+          ["Máy tại SME TECH", "10 trung tâm gia công đứng (VMC) 3 trục", "6 máy tiện băng nghiêng PMW P-C400K"],
+          ["Thương hiệu máy", "JINZOO JZ-855, HOOGI G-V650, HISION", "PMW P-C400K, hệ điều khiển GSK 988TA"],
+          ["Thông số đáng chú ý", "Đầu côn BT40; hành trình lớn nhất nhóm VMC 800 × 550 × 550 mm", "Trục chính 11 kW; kích thước máy 2620 × 1880 × 1870 mm"],
+          ["Vật liệu", "Nhôm, đồng thau, đồng đỏ, thép, inox (SUS)", "Nhôm, đồng thau, đồng đỏ, thép, inox (SUS)"],
+          ["Đơn hàng phù hợp", "Từ 1 chi tiết lẻ tới lô sản xuất", "Từ 1 chi tiết lẻ tới lô sản xuất"]
+        ]
+      }
+    },
+    {
+      "h2": "Phay CNC làm được những chi tiết nào",
+      "paragraphs": [
+        "Phay CNC là lựa chọn đúng khi chi tiết của bạn có mặt phẳng cần làm phẳng, rãnh cần xẻ, hốc cần khoét, lỗ cần khoan hoặc ren cần taro. Dao phay di chuyển theo 3 trục nên nó xử lý tốt các bề mặt không tròn xoay — mặt bích vuông, tấm đế, vỏ hộp, rãnh then, hốc lắp linh kiện.",
+        "Tại SME TECH, phay CNC chạy trên 10 máy VMC 3 trục của JINZOO, HOOGI và HISION, đầu côn BT40, hành trình lớn nhất trong nhóm máy phay là 800 × 550 × 550 mm. Phay và khoan, taro làm trong cùng một lần gá đặt nên lỗ và rãnh giữ đúng vị trí tương đối với nhau theo bản vẽ."
+      ],
+      "images": [
+        {
+          "src": "/images/may-phay-hoogi-g-v650-2.jpg",
+          "alt": "Máy phay CNC HOOGI G-V650 tại xưởng SME TECH",
+          "caption": "Máy phay HOOGI G-V650 tại xưởng SME TECH"
+        }
+      ]
+    },
+    {
+      "h2": "Tiện CNC làm được những chi tiết nào",
+      "paragraphs": [
+        "Tiện CNC là lựa chọn đúng khi chi tiết của bạn tròn xoay quanh một trục: trục truyền động, bạc lót, mặt bích tròn, đầu nối ren trong hoặc ren ngoài, mặt côn. Vì phôi quay tròn đều trong khi dao cắt tiến vào, tiện CNC cho bề mặt tròn đồng tâm tốt và làm ren nhanh hơn nhiều so với phay.",
+        "Tại SME TECH, tiện CNC chạy trên 6 máy tiện băng nghiêng PMW P-C400K, hệ điều khiển GSK 988TA, trục chính 11 kW, máy sản xuất tháng 12/2024. Đường kính và chiều dài tiện tối đa đang được xác nhận theo catalogue PMW nên chưa ghi lên web — gửi bản vẽ kèm kích thước, đội kỹ thuật sẽ xác nhận chi tiết đó có tiện được không trước khi báo giá."
+      ],
+      "images": [
+        {
+          "src": "/images/may-tien-pmw-p-c400k-2.jpg",
+          "alt": "Dãy máy tiện CNC PMW P-C400K tại xưởng SME TECH",
+          "caption": "Dãy máy tiện CNC PMW P-C400K tại xưởng SME TECH"
+        }
+      ]
+    },
+    {
+      "h2": "Chi tiết cần cả phay CNC và tiện CNC thì làm thế nào",
+      "paragraphs": [
+        "Nhiều chi tiết thực tế cần cả hai: ví dụ một trục tròn có rãnh then và mặt phẳng vát, hay một mặt bích tròn có lỗ khoan lệch tâm và rãnh. Những chi tiết này không chọn một trong hai, mà làm lần lượt cả hai công đoạn — thường tiện phần tròn xoay trước, rồi chuyển sang phay phần mặt phẳng, rãnh, hốc. Thứ tự cụ thể do đội kỹ thuật quyết theo bản vẽ của từng chi tiết.",
+        "Lợi thế khi cả hai công đoạn làm trong cùng một xưởng là chi tiết không phải chuyển đi nơi khác giữa chừng: SME TECH có cả 10 máy phay và 6 máy tiện trong cùng xưởng 3.000 m² tại KCN Đại Đồng, nên một đơn hàng cần cả phay CNC và tiện CNC vẫn báo giá trọn gói trong ngày và đo kiểm một lần trước khi giao."
+      ]
+    },
+    {
+      "h2": "Cách chọn nhanh theo hình dạng chi tiết",
+      "paragraphs": [
+        "Nếu bạn chỉ cần một quy tắc chọn nhanh giữa phay CNC và tiện CNC, hãy nhìn vào hình dạng chi tiết trong bản vẽ:"
+      ],
+      "bullets": [
+        "Chi tiết tròn xoay quanh một trục (trục, bạc, ren) — chọn tiện CNC.",
+        "Chi tiết có mặt phẳng, rãnh, hốc, lỗ khoan, taro — chọn phay CNC.",
+        "Chi tiết vừa tròn xoay vừa có mặt phẳng, rãnh hoặc hốc — làm cả hai công đoạn, tiện trước rồi phay.",
+        "Chi tiết tấm mỏng, vỏ hộp, mặt bích vuông — chọn phay CNC.",
+        "Chưa chắc chắn — gửi bản vẽ, đội kỹ thuật SME TECH tư vấn công đoạn và báo giá trong ngày làm việc, không mất phí tư vấn."
+      ]
+    },
+    {
+      "h2": "Gửi bản vẽ để được tư vấn cách gia công",
+      "paragraphs": [
+        "Bạn không cần tự quyết phay CNC và tiện CNC trước khi gửi bản vẽ. Gửi file STEP, STL, DXF hoặc PDF qua Zalo 0372068721 hoặc email sale.cokhitieuchuan@gmail.com, kèm vật liệu, số lượng và ngày cần hàng — đội kỹ thuật xem bản vẽ, chọn công đoạn phù hợp và báo giá trong ngày làm việc.",
+        "Ghi rõ dung sai trên bản vẽ 2D để báo giá đúng: dung sai càng chặt thì gia công càng lâu, nên chỉ siết chặt ở bề mặt thật sự cần. Gửi kèm cả file 3D và bản vẽ 2D — file 3D để lập trình máy, bản vẽ 2D để đối chiếu dung sai. File tối đa 20 MB/file, được bảo mật và chỉ dùng để báo giá."
+      ],
+      "steps": [
+        "Gửi bản vẽ — file STEP, STL, DXF hoặc PDF qua Zalo 0372068721 hoặc email sale.cokhitieuchuan@gmail.com, kèm vật liệu, số lượng, ngày cần hàng.",
+        "Nhận tư vấn công đoạn — đội kỹ thuật xác nhận chi tiết nên phay, tiện hay cả hai, và báo giá trong ngày làm việc.",
+        "Xác nhận & sản xuất — xác nhận đơn hàng, sản xuất theo đúng bản vẽ và yêu cầu kỹ thuật.",
+        "Kiểm tra chất lượng — đo kiểm thành phẩm theo bản vẽ trước khi giao hàng.",
+        "Giao hàng — đóng gói chống trầy xước, giao hàng tận nơi đúng hẹn."
+      ]
+    },
+    {
+      "h2": "Kiểm tra chất lượng trước khi giao hàng",
+      "paragraphs": [
+        "Dù chi tiết làm bằng phay CNC, tiện CNC hay cả hai, mọi đơn gia công đều qua kiểm soát chất lượng 3 tầng: IQC kiểm tra vật liệu, phôi đúng chủng loại, quy cách trước khi gia công; PQC đo kích thước chính trong lúc gia công, phát hiện sai lệch sớm để điều chỉnh; OQC đo kiểm thành phẩm theo bản vẽ, ghi kết quả, đóng gói chống trầy xước để giao hàng. SME TECH gửi kết quả đo kèm đơn khi khách hàng yêu cầu."
+      ],
+      "images": [
+        {
+          "src": "/images/chi-tiet-tien-cnc-thanh-pham.jpg",
+          "alt": "Chi tiết gia công CNC thành phẩm, đo kiểm bằng thước cặp điện tử tại xưởng SME TECH",
+          "caption": "Chi tiết thành phẩm — đo kiểm trước khi giao hàng"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Phay CNC và tiện CNC khác nhau cơ bản ở đâu?",
+      "a": "Khác nhau ở cái gì quay: phay CNC quay dao cắt trong khi phôi đứng yên, làm mặt phẳng, rãnh, hốc, khoan, taro; tiện CNC quay phôi trong khi dao đứng yên, làm chi tiết tròn xoay như trục, bạc và ren."
+    },
+    {
+      "q": "Chi tiết tròn có phay được không, chi tiết vuông có tiện được không?",
+      "a": "Về nguyên tắc phay CNC làm tốt chi tiết có mặt phẳng, rãnh, hốc; tiện CNC làm tốt chi tiết tròn xoay. Chi tiết tròn vẫn có thể phay phần mặt phẳng, rãnh trên đó, và chi tiết vuông vẫn có thể tiện phần tròn xoay nếu gá đặt được — nhưng chọn đúng công đoạn chính theo hình dạng chủ đạo sẽ nhanh và đúng dung sai hơn."
+    },
+    {
+      "q": "Một chi tiết cần cả phay CNC và tiện CNC thì giá tính thế nào?",
+      "a": "Giá tính theo đúng bản vẽ, trọn gói cả hai công đoạn trong một báo giá — không tách riêng từng công đoạn. Gửi bản vẽ qua Zalo hoặc email, SME TECH báo giá trong ngày làm việc, kèm thời gian giao hàng dự kiến."
+    },
+    {
+      "q": "Dung sai nhỏ nhất phay và tiện làm được là bao nhiêu?",
+      "a": "Dung sai phụ thuộc từng chi tiết, vật liệu và công đoạn — không có một con số chung cho mọi chi tiết. Ghi rõ dung sai trên bản vẽ 2D, đội kỹ thuật SME TECH xác nhận theo đúng chi tiết đó trước khi báo giá."
+    },
+    {
+      "q": "Gửi bản vẽ bằng cách nào và bao lâu có báo giá?",
+      "a": "File STEP, STL, DXF hoặc PDF qua Zalo 0372068721 hoặc email sale.cokhitieuchuan@gmail.com, tối đa 20 MB/file. Nhận báo giá trong ngày làm việc sau khi SME TECH nhận đủ bản vẽ và thông tin vật liệu, số lượng, ngày cần hàng."
+    }
+  ],
+  "conclusion": [
+    "Phay CNC và tiện CNC không phải hai lựa chọn đối đầu nhau, mà là hai công đoạn bổ sung cho nhau: phay làm mặt phẳng, rãnh, hốc; tiện làm chi tiết tròn xoay. Chọn đúng theo hình dạng chi tiết — và khi chi tiết cần cả hai, làm cả hai trong cùng một xưởng sẽ nhanh và đồng nhất hơn.",
+    "Cần gia công một chi tiết? Gửi bản vẽ qua Zalo hoặc email — đội kỹ thuật SME TECH tư vấn nên phay, tiện hay cả hai, và báo giá trong ngày làm việc."
+  ],
+  "heroImage": {
+    "src": "/images/may-phay-hoogi-g-v650-2.jpg",
+    "alt": "So sánh phay CNC và tiện CNC — máy phay HOOGI G-V650 tại xưởng SME TECH",
+    "caption": "Máy phay HOOGI G-V650 tại xưởng SME TECH"
+  },
+  "related": [
+    {
+      "label": "Phay CNC là gì?",
+      "to": "/blog/phay-cnc-la-gi/"
+    },
+    {
+      "label": "Tiện CNC là gì?",
+      "to": "/blog/tien-cnc-la-gi/"
+    },
+    {
+      "label": "Dịch vụ Tiện CNC",
+      "to": "/tien-cnc/"
+    },
+    {
+      "label": "Gửi bản vẽ — nhận báo giá trong ngày",
+      "to": "/bao-gia/"
+    }
+  ]
+}

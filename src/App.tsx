@@ -21,6 +21,7 @@ import catDay from "./content/services/cat-day-wire-edm.json";
 import xuLy from "./content/services/xu-ly-be-mat.json";
 import lapRap from "./content/services/lap-rap.json";
 import phayCncBlog from "./content/blog/phay-cnc-la-gi.json";
+import tienCncBlog from "./content/blog/tien-cnc-la-gi.json";
 
 type Faq = { q: string; a: string };
 type Spec = { label: string; value: string };
@@ -65,6 +66,7 @@ type BlogSection = {
   bullets?: string[];
   steps?: string[];
   images?: BlogImage[];
+  table?: { headers: string[]; rows: string[][] };
   link?: { to: string; label: string };
 };
 type BlogPost = {
@@ -76,13 +78,14 @@ type BlogPost = {
   excerpt: string;
   heroImage: BlogImage;
   sapo: string[];
+  quickAnswer?: string;
   sections: BlogSection[];
   faqs: Faq[];
   conclusion: string[];
   related: { to: string; label: string }[];
 };
 
-const BLOG_POSTS: BlogPost[] = [phayCncBlog as BlogPost];
+const BLOG_POSTS: BlogPost[] = [tienCncBlog as BlogPost, phayCncBlog as BlogPost];
 
 const WHY_CHOOSE = [
   { n: "01", title: "Tư vấn kỹ thuật", desc: "Tư vấn giải pháp gia công phù hợp với bản vẽ và yêu cầu kỹ thuật của khách hàng." },
@@ -1288,6 +1291,11 @@ function BlogPostPage({ post }: { post: BlogPost }) {
               {toStr(p)}
             </p>
           ))}
+          {post.quickAnswer && (
+            <div className="blog-quick">
+              <strong>Trả lời nhanh:</strong> {toStr(post.quickAnswer)}
+            </div>
+          )}
           <figure className="photo blog-hero">
             <img src={post.heroImage.src} alt={post.heroImage.alt} />
             <figcaption>{post.heroImage.caption}</figcaption>
@@ -1298,6 +1306,28 @@ function BlogPostPage({ post }: { post: BlogPost }) {
               {s.paragraphs.map((p, j) => (
                 <p key={j}>{toStr(p)}</p>
               ))}
+              {s.table && (
+                <div className="table-wrap">
+                  <table className="spec-table">
+                    <thead>
+                      <tr>
+                        {s.table.headers.map((h, k) => (
+                          <th key={k}>{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((r, k) => (
+                        <tr key={k}>
+                          {r.map((c, m) => (
+                            <td key={m}>{m === 0 ? <strong>{c}</strong> : c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {s.bullets && (
                 <ul>
                   {s.bullets.map((b, j) => (

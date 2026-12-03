@@ -20,6 +20,7 @@ import tien from "./content/services/tien-cnc.json";
 import catDay from "./content/services/cat-day-wire-edm.json";
 import xuLy from "./content/services/xu-ly-be-mat.json";
 import lapRap from "./content/services/lap-rap.json";
+import phayCncBlog from "./content/blog/phay-cnc-la-gi.json";
 
 type Faq = { q: string; a: string };
 type Spec = { label: string; value: string };
@@ -56,6 +57,32 @@ function displaySpec(v: string): string {
 }
 
 const SERVICES: Service[] = [phay, tien, catDay, xuLy, lapRap] as Service[];
+
+type BlogImage = { src: string; alt: string; caption: string };
+type BlogSection = {
+  h2: string;
+  paragraphs: string[];
+  bullets?: string[];
+  steps?: string[];
+  images?: BlogImage[];
+  link?: { to: string; label: string };
+};
+type BlogPost = {
+  title: string;
+  slug: string;
+  seoTitle: string;
+  seoMeta: string;
+  date: string;
+  excerpt: string;
+  heroImage: BlogImage;
+  sapo: string[];
+  sections: BlogSection[];
+  faqs: Faq[];
+  conclusion: string[];
+  related: { to: string; label: string }[];
+};
+
+const BLOG_POSTS: BlogPost[] = [phayCncBlog as BlogPost];
 
 const WHY_CHOOSE = [
   { n: "01", title: "Tư vấn kỹ thuật", desc: "Tư vấn giải pháp gia công phù hợp với bản vẽ và yêu cầu kỹ thuật của khách hàng." },
@@ -1236,6 +1263,96 @@ function ContactPage() {
   );
 }
 
+function BlogPostPage({ post }: { post: BlogPost }) {
+  return (
+    <>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <div className="wrap crumbs__inner">
+          <ol>
+            <li>
+              <Link to="/">Trang chủ</Link>
+            </li>
+            <li>
+              <Link to="/blog/">Blog</Link>
+            </li>
+            <li aria-current="page">{post.title}</li>
+          </ol>
+        </div>
+      </nav>
+      <article className="blog-article">
+        <div className="wrap narrow">
+          <p className="blog-meta">Blog · {post.date} · SME TECH</p>
+          <h1>{post.title}</h1>
+          {post.sapo.map((p, i) => (
+            <p key={i} className="blog-sapo">
+              {toStr(p)}
+            </p>
+          ))}
+          <figure className="photo blog-hero">
+            <img src={post.heroImage.src} alt={post.heroImage.alt} />
+            <figcaption>{post.heroImage.caption}</figcaption>
+          </figure>
+          {post.sections.map((s, i) => (
+            <section key={i}>
+              <h2>{s.h2}</h2>
+              {s.paragraphs.map((p, j) => (
+                <p key={j}>{toStr(p)}</p>
+              ))}
+              {s.bullets && (
+                <ul>
+                  {s.bullets.map((b, j) => (
+                    <li key={j}>{toStr(b)}</li>
+                  ))}
+                </ul>
+              )}
+              {s.steps && (
+                <ol>
+                  {s.steps.map((b, j) => (
+                    <li key={j}>{toStr(b)}</li>
+                  ))}
+                </ol>
+              )}
+              {s.images && (
+                <div className="photo-grid">
+                  {s.images.map((img, j) => (
+                    <figure key={j} className="photo">
+                      <img src={img.src} alt={img.alt} loading="lazy" />
+                      <figcaption>{img.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+              {s.link && (
+                <p>
+                  <Link to={s.link.to} className="link-more">
+                    {s.link.label} →
+                  </Link>
+                </p>
+              )}
+            </section>
+          ))}
+          <h2>Câu hỏi thường gặp</h2>
+          <Accordion items={post.faqs} />
+          {post.conclusion.map((p, i) => (
+            <p key={i}>{toStr(p)}</p>
+          ))}
+          <div className="blog-related">
+            <h3>Xem thêm</h3>
+            <ul>
+              {post.related.map((r, i) => (
+                <li key={i}>
+                  <Link to={r.to}>{r.label} →</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </article>
+      <CtaBand />
+    </>
+  );
+}
+
 function BlogPage() {
   return (
     <>
@@ -1252,7 +1369,23 @@ function BlogPage() {
       </section>
       <section className="section">
         <div className="wrap">
-          <p>Bài viết đầu tiên sẽ đăng sau khi web chính thức mở.</p>
+          <div className="blog-list">
+            {BLOG_POSTS.map((p) => (
+              <article className="blog-card" key={p.slug}>
+                <p className="blog-meta">Blog · {p.date}</p>
+                <h2>
+                  <Link to={`/blog/${p.slug}/`}>{p.title}</Link>
+                </h2>
+                <p>{p.excerpt}</p>
+                <Link to={`/blog/${p.slug}/`} className="link-more">
+                  Đọc bài →
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="note" style={{ marginTop: 16 }}>
+            Bài viết mới đang được biên soạn.
+          </p>
         </div>
       </section>
     </>
@@ -1281,6 +1414,29 @@ export default function App() {
   }, []);
 
   const service = SERVICES.find((s) => `/${s.slug}` === path);
+  const post = BLOG_POSTS.find((p) => `/blog/${p.slug}` === path);
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="description"]');
+    if (post) {
+      document.title = post.seoTitle;
+      if (meta) meta.setAttribute("content", post.seoMeta);
+    } else if (path === "/blog") {
+      document.title = "Blog / Tài nguyên kỹ thuật | SME TECH";
+      if (meta)
+        meta.setAttribute(
+          "content",
+          "Hướng dẫn thiết kế CNC, bảng dung sai, ren tiêu chuẩn, mẹo DFM giảm chi phí — Blog kỹ thuật SME TECH."
+        );
+    } else {
+      document.title = "Gia công CNC theo yêu cầu — Báo giá trong ngày | SME TECH";
+      if (meta)
+        meta.setAttribute(
+          "content",
+          "Gia công CNC theo yêu cầu — phay, tiện, cắt dây Wire EDM. Gửi bản vẽ, nhận báo giá trong ngày. SME TECH — CÔNG TY TNHH CƠ KHÍ TIÊU CHUẨN, KCN Đại Đồng, Bắc Ninh."
+        );
+    }
+  }, [path, post]);
 
   return (
     <div className="site">
@@ -1290,6 +1446,8 @@ export default function App() {
           <HomePage />
         ) : service ? (
           <ServicePage service={service} />
+        ) : post ? (
+          <BlogPostPage post={post} />
         ) : path === "/may-moc" ? (
           <MachinesPage />
         ) : path === "/quy-trinh" ? (

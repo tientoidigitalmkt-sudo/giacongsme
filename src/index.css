@@ -21,7 +21,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Manrope, Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: Manrope, "Noto Sans JP", Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--ink);
   background: var(--white);
   font-size: 16px;
@@ -91,6 +91,11 @@ p { margin: 0; }
 .nav__menu { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav__menu a { font-weight: 600; font-size: 15px; color: #374151; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav__menu a:hover { color: var(--orange); border-color: var(--orange); text-decoration: none; }
+.lang-switch { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+.lang-switch a { color: var(--orange); padding: 6px 0; border-bottom: 2px solid transparent; }
+.lang-switch a:hover { border-color: var(--orange); }
+.lang-switch .is-active { color: var(--ink); padding: 6px 0; border-bottom: 2px solid var(--ink); }
+.lang-switch__sep { color: var(--muted); font-weight: 400; }
 .nav__dd { position: relative; }
 .nav__dd-toggle { display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid transparent; background: none; border-top: 0; border-left: 0; border-right: 0; padding: 6px 0; font-weight: 600; font-size: 15px; color: #374151; cursor: pointer; }
 .nav__caret { font-size: 11px; line-height: 1; }

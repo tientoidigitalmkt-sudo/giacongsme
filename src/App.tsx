@@ -788,16 +788,20 @@ function HomePage() {
               <AccordionList items={FINISHES} />
             </div>
             <div className="finish-gallery">
-              <figure className="fg fg--1">
+              <figure className="fg">
+                <img src="/images/xu-ly-be-mat-anodize.jpg" alt="Bề mặt Anodize" />
                 <figcaption>Anodize</figcaption>
               </figure>
-              <figure className="fg fg--2">
+              <figure className="fg">
+                <img src="/images/xu-ly-be-mat-ma-kem.jpg" alt="Bề mặt mạ kẽm" />
                 <figcaption>Mạ kẽm</figcaption>
               </figure>
-              <figure className="fg fg--3">
+              <figure className="fg">
+                <img src="/images/xu-ly-be-mat-son-tinh-dien.jpg" alt="Bề mặt sơn tĩnh điện" />
                 <figcaption>Sơn tĩnh điện</figcaption>
               </figure>
-              <figure className="fg fg--4">
+              <figure className="fg">
+                <img src="/images/xu-ly-be-mat-danh-bong.jpg" alt="Bề mặt đánh bóng" />
                 <figcaption>Đánh bóng</figcaption>
               </figure>
               <p className="fg-note">

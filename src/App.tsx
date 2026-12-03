@@ -22,6 +22,7 @@ import xuLy from "./content/services/xu-ly-be-mat.json";
 import lapRap from "./content/services/lap-rap.json";
 import phayCncBlog from "./content/blog/phay-cnc-la-gi.json";
 import tienCncBlog from "./content/blog/tien-cnc-la-gi.json";
+import giaCongCncBacNinhBlog from "./content/blog/gia-cong-cnc-bac-ninh.json";
 
 type Faq = { q: string; a: string };
 type Spec = { label: string; value: string };
@@ -85,7 +86,7 @@ type BlogPost = {
   related: { to: string; label: string }[];
 };
 
-const BLOG_POSTS: BlogPost[] = [tienCncBlog as BlogPost, phayCncBlog as BlogPost];
+const BLOG_POSTS: BlogPost[] = [giaCongCncBacNinhBlog as BlogPost, tienCncBlog as BlogPost, phayCncBlog as BlogPost];
 
 const WHY_CHOOSE = [
   { n: "01", title: "Tư vấn kỹ thuật", desc: "Tư vấn giải pháp gia công phù hợp với bản vẽ và yêu cầu kỹ thuật của khách hàng." },

@@ -462,3 +462,5 @@ a.contact-box__value:hover { color: var(--orange); }
   .blog-article h1 { font-size: 27px; }
   .blog-article h2 { font-size: 21px; }
 }
+.blog-quick { background: var(--orange-soft); border-left: 4px solid var(--orange); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 4px 0 8px; line-height: 1.7; }
+.blog-article .table-wrap { margin: 20px 0; }

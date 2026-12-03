@@ -29,6 +29,7 @@ import lapRapJa from "./content/services/lap-rap.ja.json";
 import phayCncBlog from "./content/blog/phay-cnc-la-gi.json";
 import tienCncBlog from "./content/blog/tien-cnc-la-gi.json";
 import giaCongCncBacNinhBlog from "./content/blog/gia-cong-cnc-bac-ninh.json";
+import phayVaTienBlog from "./content/blog/phay-cnc-va-tien-cnc.json";
 
 type Faq = { q: string; a: string };
 type Spec = { label: string; value: string };
@@ -131,7 +132,7 @@ type BlogPost = {
   related: { to: string; label: string }[];
 };
 
-const BLOG_POSTS: BlogPost[] = [giaCongCncBacNinhBlog as BlogPost, tienCncBlog as BlogPost, phayCncBlog as BlogPost];
+const BLOG_POSTS: BlogPost[] = [phayVaTienBlog as BlogPost, giaCongCncBacNinhBlog as BlogPost, tienCncBlog as BlogPost, phayCncBlog as BlogPost];
 
 function normalizePath(raw: string): string {
   let p = decodeURIComponent(raw);
@@ -1618,7 +1619,14 @@ export default function App() {
       setAlt("ja", jaUrl);
     }
     setAlt("x-default", viUrl);
-  }, [basePath, lang, post, service]);
+    // Canonical tự tham chiếu theo URL đang xem (giữ tiền tố /ja nếu có);
+    // dùng origin đang live nên ngày mua tên miền không cần sửa code.
+    const canonical =
+      document.querySelector('link[rel="canonical"]') ??
+      Object.assign(document.createElement("link"), { rel: "canonical" });
+    if (!canonical.parentNode) document.head.appendChild(canonical);
+    canonical.setAttribute("href", origin + (path === "/" ? "/" : `${path}/`));
+  }, [basePath, lang, path, post, service]);
 
   return (
     <LangContext.Provider value={lang}>

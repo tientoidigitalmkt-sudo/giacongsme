@@ -523,29 +523,18 @@ const WORKSHOP_PHOTOS = [
   { src: "/images/may-phay-hoogi-g-v650-3.jpg", label: "HOOGI G-V650", alt: "Máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center 30%" },
   { src: "/images/chi-tiet-tien-cnc-thanh-pham.jpg", label: "Thành phẩm", alt: "Chi tiết thành phẩm đo kiểm tại xưởng SME TECH", pos: "center 45%" },
   { src: "/images/do-ga-lap-rap-tien-cnc.jpg", label: "Đồ gá lắp ráp", alt: "Đồ gá lắp ráp và chi tiết tiện CNC tại xưởng SME TECH", pos: "center 45%" },
-  { src: "/images/may-phay-hoogi-g-v650.jpg", label: "Vận hành máy", alt: "Kỹ thuật viên vận hành máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "center 30%" },
+  { src: "/images/may-phay-hoogi-g-v650.jpg", label: "Vận hành máy", alt: "Kỹ thuật viên vận hành máy phay HOOGI G-V650 tại xưởng SME TECH", pos: "left 30%" },
 ];
 
 function WorkshopGallery() {
-  const [active, setActive] = useState(0);
-  const photo = WORKSHOP_PHOTOS[active];
   return (
     <section className="workshop-gallery" aria-label="Ảnh thật tại xưởng SME TECH">
-      <div className="workshop-gallery__photo">
-        <img key={photo.src} src={photo.src} alt={photo.alt} style={{ objectPosition: photo.pos }} />
-      </div>
-      <div className="workshop-gallery__tabs" role="tablist" aria-label="Chọn ảnh xưởng">
-        {WORKSHOP_PHOTOS.map((p, i) => (
-          <button
-            key={p.src}
-            type="button"
-            role="tab"
-            aria-selected={active === i}
-            className={active === i ? "wg-tab is-active" : "wg-tab"}
-            onClick={() => setActive(i)}
-          >
-            {p.label}
-          </button>
+      <div className="workshop-gallery__grid">
+        {WORKSHOP_PHOTOS.map((p) => (
+          <figure key={p.src} className="wg-photo">
+            <img src={p.src} alt={p.alt} style={{ objectPosition: p.pos }} />
+            <figcaption>{p.label}</figcaption>
+          </figure>
         ))}
       </div>
     </section>

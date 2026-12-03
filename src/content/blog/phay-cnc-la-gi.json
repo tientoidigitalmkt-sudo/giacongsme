@@ -91,7 +91,35 @@
       "paragraphs": [
         "Xưởng SME TECH vận hành 10 trung tâm gia công đứng (VMC) 3 trục, gồm các thương hiệu JINZOO JZ-855, HOOGI G-V650 và HISION, đầu côn BT40. Hành trình lớn nhất của nhóm máy phay là 800 × 550 × 550 mm — chi tiết vượt kích thước này được tư vấn phương án gia công khác.",
         "Trong ảnh là máy HOOGI G-V650 — trung tâm gia công đứng dòng Series V, cấu hình chuẩn 3 trục — đang gia công tại xưởng. Dãy máy phía sau gồm HISION và JINZOO JZ-855, cùng chạy trong khu phay của xưởng 3.000 m² tại KCN Đại Đồng, Bắc Ninh."
-      ]
+      ],
+      "table": {
+        "headers": [
+          "Hạng mục",
+          "Thông số"
+        ],
+        "rows": [
+          [
+            "Máy phay",
+            "10 trung tâm gia công đứng (VMC) 3 trục — JINZOO JZ-855, HOOGI G-V650, HISION"
+          ],
+          [
+            "Đầu côn",
+            "BT40"
+          ],
+          [
+            "Hành trình lớn nhất (nhóm VMC)",
+            "800 × 550 × 550 mm"
+          ],
+          [
+            "Vật liệu",
+            "Nhôm, đồng thau, đồng đỏ, thép, inox (SUS)"
+          ],
+          [
+            "Báo giá",
+            "Trong ngày làm việc"
+          ]
+        ]
+      }
     },
     {
       "bullets": [
@@ -159,5 +187,6 @@
   "seoMeta": "Phay CNC là gì? SME TECH Bắc Ninh phay mặt, rãnh, hốc, khoan, taro trên 10 máy VMC JINZOO, HOOGI, HISION. Gửi bản vẽ STEP/DXF/PDF, báo giá trong ngày.",
   "seoTitle": "Phay CNC là gì? Dịch vụ phay CNC SME TECH Bắc Ninh",
   "slug": "phay-cnc-la-gi",
-  "title": "Phay CNC là gì? Dịch vụ phay CNC tại SME TECH Bắc Ninh"
+  "title": "Phay CNC là gì? Dịch vụ phay CNC tại SME TECH Bắc Ninh",
+  "quickAnswer": "Phay CNC là gia công chi tiết bằng dao quay chạy theo chương trình số — phù hợp mặt phẳng, rãnh, hốc, khoan, taro. SME TECH phay trên 10 máy VMC JINZOO, HOOGI, HISION, báo giá trong ngày làm việc."
 }

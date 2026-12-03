@@ -1,0 +1,163 @@
+{
+  "conclusion": [
+    "Phay CNC là lựa chọn phù hợp khi chi tiết cần mặt phẳng, rãnh, hốc chính xác và lặp lại ổn định giữa các lần sản xuất. Với 10 máy phay VMC ngay tại xưởng Bắc Ninh, SME TECH nhận từ chi tiết đơn lẻ tới lô sản xuất, báo giá trong ngày và đo kiểm trước khi giao hàng.",
+    "Cần phay một chi tiết? Gửi bản vẽ qua Zalo hoặc email — đội kỹ thuật SME TECH phản hồi trong ngày làm việc."
+  ],
+  "date": "03/12/2026",
+  "excerpt": "Phay CNC là gì, máy phay nào đang chạy tại xưởng SME TECH Bắc Ninh, vật liệu nào gia công được và gửi bản vẽ ra sao — kèm ảnh thật tại xưởng.",
+  "faqs": [
+    {
+      "a": "File STEP, STL, DXF hoặc PDF qua Zalo 0372068721 hoặc email sale.cokhitieuchuan@gmail.com. File tối đa 20 MB/file, được bảo mật và chỉ dùng để báo giá.",
+      "q": "Gửi bản vẽ bằng định dạng nào?"
+    },
+    {
+      "a": "Nhận báo giá trong ngày làm việc sau khi SME TECH nhận đủ bản vẽ và thông tin vật liệu, số lượng, ngày cần hàng. Thời gian sản xuất phụ thuộc số lượng và công đoạn xử lý bề mặt, được ghi rõ trong báo giá.",
+      "q": "Báo giá trong bao lâu?"
+    },
+    {
+      "a": "Hành trình lớn nhất của nhóm máy phay là 800 × 550 × 550 mm. Chi tiết vượt kích thước này sẽ được tư vấn phương án gia công khác.",
+      "q": "Phay được chi tiết lớn nhất bao nhiêu?"
+    },
+    {
+      "a": "Xưởng có 10 trung tâm gia công đứng gồm JINZOO JZ-855, HOOGI G-V650 và HISION. Trong ảnh là máy HOOGI G-V650 đang gia công tại xưởng.",
+      "q": "Máy phay trong xưởng là máy nào?"
+    },
+    {
+      "a": "Có. SME TECH nhận từ 1 chi tiết (prototype, chi tiết thay thế, sửa chữa máy) tới lô sản xuất định kỳ hàng nghìn chi tiết.",
+      "q": "SME TECH có nhận đơn số lượng nhỏ không?"
+    }
+  ],
+  "heroImage": {
+    "alt": "Máy phay HOOGI G-V650 tại xưởng SME TECH",
+    "caption": "Máy phay HOOGI G-V650 tại xưởng SME TECH",
+    "src": "/images/may-phay-hoogi-g-v650-4.jpg"
+  },
+  "related": [
+    {
+      "label": "Dịch vụ Phay CNC",
+      "to": "/phay-cnc/"
+    },
+    {
+      "label": "Dịch vụ Tiện CNC",
+      "to": "/tien-cnc/"
+    },
+    {
+      "label": "Gửi bản vẽ — nhận báo giá trong ngày",
+      "to": "/bao-gia/"
+    },
+    {
+      "label": "Danh mục máy móc — 18 máy",
+      "to": "/may-moc/"
+    }
+  ],
+  "sapo": [
+    "Phay CNC là phương pháp gia công cắt gọt bằng dao quay, chạy theo chương trình số hoá từ bản vẽ CAD/CAM. Dao quay cắt phôi được gá cố định trên bàn máy, tạo ra mặt phẳng, rãnh, hốc, lỗ khoan và ren với độ lặp lại ổn định giữa các lần sản xuất — phù hợp cả chi tiết đơn lẻ lẫn lô sản xuất.",
+    "Tại SME TECH (KCN Đại Đồng, Bắc Ninh), dịch vụ phay CNC chạy trên 10 trung tâm gia công đứng gồm JINZOO JZ-855, HOOGI G-V650 và HISION. Bài viết này giới thiệu phay CNC là gì, máy nào đang chạy tại xưởng, vật liệu nào gia công được và cách gửi bản vẽ để nhận báo giá trong ngày."
+  ],
+  "sections": [
+    {
+      "h2": "Phay CNC là gì",
+      "paragraphs": [
+        "Phay CNC (Computer Numerical Control) là gia công cắt gọt trong đó dao phay quay quanh trục của nó và di chuyển theo 3 trục X/Y/Z theo chương trình lập từ bản vẽ. Phôi được gá chặt trên bàn máy; dao cắt từng lớp vật liệu cho tới khi đạt hình dạng, kích thước và độ nhám yêu cầu. Vì máy chạy theo chương trình nên chi tiết thứ 100 giống chi tiết thứ nhất — điều gia công tay khó giữ được ở lô lớn.",
+        "Một lần gá đặt có thể làm nhiều công đoạn: phay mặt, phay rãnh, phay hốc, khoan lỗ, taro ren, doa lỗ. Làm nhiều việc trong một lần gá vừa rút ngắn thời gian, vừa giảm sai số do tháo ra gá lại nhiều lần — đặc biệt quan trọng với chi tiết có nhiều mặt gia công liên quan tới nhau."
+      ]
+    },
+    {
+      "bullets": [
+        "Phay mặt phẳng, phay rãnh, phay hốc, phay bậc, phay biên dạng theo bản vẽ 2D/3D.",
+        "Khoan lỗ, taro ren, doa lỗ trong cùng một lần gá đặt.",
+        "Gia công kèm xử lý bề mặt: anodize, mạ kẽm, sơn tĩnh điện, đánh bóng.",
+        "Lắp ráp, đo kiểm thành phẩm theo bản vẽ và giao hàng tận nơi."
+      ],
+      "h2": "Dịch vụ phay CNC tại SME TECH gồm những gì",
+      "paragraphs": [
+        "SME TECH nhận phay theo yêu cầu, từ 1 chi tiết prototype, chi tiết thay thế, sửa chữa máy tới lô sản xuất định kỳ. Các công việc chính:"
+      ]
+    },
+    {
+      "h2": "Máy phay CNC tại xưởng SME TECH",
+      "images": [
+        {
+          "alt": "Dãy máy phay HOOGI G-V650 và HISION tại xưởng SME TECH",
+          "caption": "Dãy máy phay HOOGI G-V650 và HISION",
+          "src": "/images/may-phay-hoogi-g-v650-3.jpg"
+        },
+        {
+          "alt": "Máy phay HISION và JINZOO JZ-855 tại xưởng SME TECH",
+          "caption": "Máy phay HISION và JINZOO JZ-855",
+          "src": "/images/may-phay-hision-jinzoo.jpg"
+        }
+      ],
+      "paragraphs": [
+        "Xưởng SME TECH vận hành 10 trung tâm gia công đứng (VMC) 3 trục, gồm các thương hiệu JINZOO JZ-855, HOOGI G-V650 và HISION, đầu côn BT40. Hành trình lớn nhất của nhóm máy phay là 800 × 550 × 550 mm — chi tiết vượt kích thước này được tư vấn phương án gia công khác.",
+        "Trong ảnh là máy HOOGI G-V650 — trung tâm gia công đứng dòng Series V, cấu hình chuẩn 3 trục — đang gia công tại xưởng. Dãy máy phía sau gồm HISION và JINZOO JZ-855, cùng chạy trong khu phay của xưởng 3.000 m² tại KCN Đại Đồng, Bắc Ninh."
+      ]
+    },
+    {
+      "bullets": [
+        "Nhôm — nhẹ, gia công nhanh, anodize được.",
+        "Đồng thau — gia công tốt, dùng cho chi tiết chính xác.",
+        "Đồng đỏ — dẫn điện, dẫn nhiệt tốt.",
+        "Thép — chi tiết chịu lực, khuôn mẫu.",
+        "Inox (SUS) — chống gỉ, dùng cho môi trường khắc nghiệt."
+      ],
+      "h2": "Vật liệu gia công được bằng phay CNC",
+      "paragraphs": [
+        "Dịch vụ phay tại SME TECH gia công được 5 nhóm vật liệu chính. Nhựa kỹ thuật đang chờ xác nhận nên chưa đưa vào danh mục vật liệu của web."
+      ]
+    },
+    {
+      "h2": "Phay CNC khác tiện CNC ở điểm nào",
+      "link": {
+        "label": "Xem thêm: Tiện CNC tại SME TECH",
+        "to": "/tien-cnc/"
+      },
+      "paragraphs": [
+        "Phay CNC dùng dao quay cắt phôi cố định — hợp chi tiết dạng hộp, tấm, mặt phẳng, rãnh, hốc. Tiện CNC dùng phôi quay, dao đứng yên — hợp chi tiết tròn xoay như trục, bạc, mặt bích, ren trong và ren ngoài. Nhiều chi tiết cần cả hai công đoạn: tiện xong đem phay, hoặc phay xong đem tiện. SME TECH có cả 10 máy phay và 6 máy tiện CNC băng nghiêng PMW P-C400K trong cùng một xưởng nên chi tiết không phải chuyển đi nơi khác giữa hai công đoạn."
+      ]
+    },
+    {
+      "h2": "Gửi bản vẽ phay CNC như thế nào",
+      "paragraphs": [
+        "Quy trình 5 bước, mỗi bước đều được xác nhận với khách hàng trước khi chuyển sang bước tiếp theo:"
+      ],
+      "steps": [
+        "Gửi bản vẽ — file STEP, STL, DXF hoặc PDF qua Zalo 0372068721 hoặc email sale.cokhitieuchuan@gmail.com, kèm vật liệu, số lượng, ngày cần hàng.",
+        "Báo giá trong ngày — nhận báo giá trong ngày làm việc, kèm thời gian giao hàng dự kiến.",
+        "Xác nhận & sản xuất — xác nhận đơn hàng, sản xuất theo đúng bản vẽ và yêu cầu kỹ thuật.",
+        "Kiểm tra chất lượng — đo kiểm thành phẩm theo bản vẽ trước khi giao hàng.",
+        "Giao hàng — đóng gói chống trầy xước, giao hàng tận nơi đúng hẹn."
+      ]
+    },
+    {
+      "h2": "Kiểm tra chất lượng trước khi giao hàng",
+      "images": [
+        {
+          "alt": "Chi tiết thành phẩm đang đo kiểm trước khi giao hàng",
+          "caption": "Chi tiết thành phẩm — đo kiểm trước khi giao hàng",
+          "src": "/images/chi-tiet-tien-cnc-thanh-pham.jpg"
+        }
+      ],
+      "paragraphs": [
+        "Mọi đơn phay đều qua kiểm soát chất lượng 3 tầng: IQC kiểm tra vật liệu, phôi đúng chủng loại, quy cách trước khi gia công; PQC đo kích thước chính trong lúc gia công, phát hiện sai lệch sớm để điều chỉnh; OQC đo kiểm thành phẩm theo bản vẽ, ghi kết quả, đóng gói chống trầy xước để giao hàng. SME TECH gửi kết quả đo kèm đơn khi khách hàng yêu cầu."
+      ]
+    },
+    {
+      "bullets": [
+        "Ghi rõ dung sai trên bản vẽ 2D. Dung sai cam kết được xác nhận khi báo giá theo từng chi tiết.",
+        "Ghi vật liệu và xử lý bề mặt yêu cầu (anodize, mạ kẽm, sơn tĩnh điện, đánh bóng).",
+        "Gửi kèm cả file 3D và bản vẽ 2D — file 3D để lập trình máy, bản vẽ 2D để đối chiếu dung sai.",
+        "Ghi số lượng và ngày cần hàng để báo giá đúng tiến độ.",
+        "Kiểm tra lại kích thước lỗ và ren (khoan, taro) trước khi gửi — sai một lỗ ren là phải làm lại chi tiết."
+      ],
+      "h2": "Lưu ý trước khi đặt phay CNC",
+      "paragraphs": [
+        "Mấy điểm sau giúp báo giá nhanh và đúng — tránh sửa bản vẽ đi sửa lại:"
+      ]
+    }
+  ],
+  "seoMeta": "Phay CNC là gì? SME TECH Bắc Ninh phay mặt, rãnh, hốc, khoan, taro trên 10 máy VMC JINZOO, HOOGI, HISION. Gửi bản vẽ STEP/DXF/PDF, báo giá trong ngày.",
+  "seoTitle": "Phay CNC là gì? Dịch vụ phay CNC SME TECH Bắc Ninh",
+  "slug": "phay-cnc-la-gi",
+  "title": "Phay CNC là gì? Dịch vụ phay CNC tại SME TECH Bắc Ninh"
+}

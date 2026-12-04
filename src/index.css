@@ -108,6 +108,9 @@ p { margin: 0; }
 .nav__dd-menu a { display: block; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; border-bottom: 0; }
 .nav__dd-menu a:hover { background: var(--orange-soft); color: var(--orange); border-color: transparent; }
 .nav__dd:hover .nav__dd-menu, .nav__dd:focus-within .nav__dd-menu, .nav__dd.is-open .nav__dd-menu { display: block; }
+/* Sau khi bấm (chọn dịch vụ hoặc nút Dịch vụ), bảng ẩn ngay dù chuột vẫn đè lên — rời chuột ra là mở lại được khi rê vào. Không chặn .is-open để menu burger trên điện thoại vẫn mở được. */
+.nav__dd.is-hidden:not(.is-open):hover .nav__dd-menu,
+.nav__dd.is-hidden:not(.is-open):focus-within .nav__dd-menu { display: none; }
 .nav__dd:hover .nav__dd-toggle, .nav__dd.is-open .nav__dd-toggle { color: var(--orange); border-color: var(--orange); }
 .nav__actions { display: flex; align-items: center; gap: 12px; }
 .nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: 0; padding: 8px; }

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -265,15 +265,10 @@ function Header() {
           : `/ja${basePath}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
-  const ddTimer = useRef<number | undefined>(undefined);
-  /** Hủy hẹn giờ tắt bảng Dịch vụ (khi chuột quay lại hoặc bấm tay). */
-  const clearDdTimer = () => {
-    if (ddTimer.current !== undefined) {
-      window.clearTimeout(ddTimer.current);
-      ddTimer.current = undefined;
-    }
-  };
-  useEffect(() => () => window.clearTimeout(ddTimer.current), []);
+  /** Bảng Dịch vụ chỉ mở khi rê chuột (desktop) — sau khi bấm thì ẩn ngay
+      cho tới khi chuột rời khỏi vùng bảng (04/12). ddOpen chỉ còn dùng cho
+      menu burger trên điện thoại (không có hover). */
+  const [ddHidden, setDdHidden] = useState(false);
   const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 8);
@@ -303,19 +298,15 @@ function Header() {
             className={`nav__menu${menuOpen ? " is-open" : ""}`}
             onClick={(e) => {
               if ((e.target as HTMLElement).closest("a")) {
-                clearDdTimer();
+                if ((e.target as HTMLElement).closest(".nav__dd-menu")) setDdHidden(true);
                 setMenuOpen(false);
                 setDdOpen(false);
               }
             }}
           >
             <li
-              className={`nav__dd${ddOpen ? " is-open" : ""}`}
-              onMouseEnter={clearDdTimer}
-              onMouseLeave={() => {
-                clearDdTimer();
-                ddTimer.current = window.setTimeout(() => setDdOpen(false), 5000);
-              }}
+              className={`nav__dd${ddOpen ? " is-open" : ""}${ddHidden ? " is-hidden" : ""}`}
+              onMouseLeave={() => setDdHidden(false)}
             >
               <button
                 type="button"
@@ -323,8 +314,12 @@ function Header() {
                 aria-haspopup="true"
                 aria-expanded={ddOpen ? "true" : "false"}
                 onClick={() => {
-                  clearDdTimer();
-                  setDdOpen((v) => !v);
+                  if (menuOpen) {
+                    setDdOpen((v) => !v);
+                  } else {
+                    setDdOpen(false);
+                    setDdHidden(true);
+                  }
                 }}
               >
                 {t.nav.services} <ChevronDown size={13} />
@@ -396,7 +391,11 @@ function Header() {
               type="button"
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen ? "true" : "false"}
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => {
+                setMenuOpen((v) => !v);
+                setDdOpen(false);
+                setDdHidden(false);
+              }}
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>

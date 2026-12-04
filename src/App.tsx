@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
@@ -265,6 +265,15 @@ function Header() {
           : `/ja${basePath}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
+  const ddTimer = useRef<number | undefined>(undefined);
+  /** Hủy hẹn giờ tắt bảng Dịch vụ (khi chuột quay lại hoặc bấm tay). */
+  const clearDdTimer = () => {
+    if (ddTimer.current !== undefined) {
+      window.clearTimeout(ddTimer.current);
+      ddTimer.current = undefined;
+    }
+  };
+  useEffect(() => () => window.clearTimeout(ddTimer.current), []);
   const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 8);
@@ -294,18 +303,29 @@ function Header() {
             className={`nav__menu${menuOpen ? " is-open" : ""}`}
             onClick={(e) => {
               if ((e.target as HTMLElement).closest("a")) {
+                clearDdTimer();
                 setMenuOpen(false);
                 setDdOpen(false);
               }
             }}
           >
-            <li className={`nav__dd${ddOpen ? " is-open" : ""}`}>
+            <li
+              className={`nav__dd${ddOpen ? " is-open" : ""}`}
+              onMouseEnter={clearDdTimer}
+              onMouseLeave={() => {
+                clearDdTimer();
+                ddTimer.current = window.setTimeout(() => setDdOpen(false), 5000);
+              }}
+            >
               <button
                 type="button"
                 className="nav__dd-toggle"
                 aria-haspopup="true"
                 aria-expanded={ddOpen ? "true" : "false"}
-                onClick={() => setDdOpen(!ddOpen)}
+                onClick={() => {
+                  clearDdTimer();
+                  setDdOpen((v) => !v);
+                }}
               >
                 {t.nav.services} <ChevronDown size={13} />
               </button>
